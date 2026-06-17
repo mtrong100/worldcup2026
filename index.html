@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1565C0" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)" />
+  <meta name="description" content="Lịch thi đấu FIFA World Cup 2026 – cập nhật kết quả, bảng xếp hạng và thông tin đội tuyển" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="WC 2026" />
+  <meta property="og:title" content="Lịch Thi Đấu World Cup 2026" />
+  <meta property="og:description" content="Trực quan hóa lịch thi đấu FIFA World Cup 2026" />
+  <meta property="og:type" content="website" />
+  <title>Lịch Thi Đấu World Cup 2026</title>
+
+  <link rel="icon" href="favicon.ico" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Google Fonts: Material Symbols -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" />
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ── Top App Bar ───────────────────────────────────────────────── -->
+  <header class="top-bar">
+    <div class="top-bar__logo">
+      <div class="logo-icon">
+        <span class="material-symbols-rounded">sports_soccer</span>
+      </div>
+      <span data-i18n="appName">World Cup 2026</span>
+    </div>
+
+    <!-- Desktop Nav -->
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <button class="nav-item" data-nav="schedule" aria-label="Schedule">
+        <span class="material-symbols-rounded">calendar_month</span>
+        <span data-i18n="nav.schedule">Lịch Thi Đấu</span>
+      </button>
+      <button class="nav-item" data-nav="groups" aria-label="Groups">
+        <span class="material-symbols-rounded">table_chart</span>
+        <span data-i18n="nav.groups">Bảng Đấu</span>
+      </button>
+      <button class="nav-item" data-nav="teams" aria-label="Teams">
+        <span class="material-symbols-rounded">groups</span>
+        <span data-i18n="nav.teams">Đội Tuyển</span>
+      </button>
+      <button class="nav-item" data-nav="venues" aria-label="Venues">
+        <span class="material-symbols-rounded">stadium</span>
+        <span data-i18n="nav.venues">Sân Vận Động</span>
+      </button>
+    </nav>
+
+    <div class="top-bar__spacer"></div>
+
+    <div class="top-bar__actions">
+      <!-- Language toggle -->
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button class="lang-btn" data-lang="vi" aria-label="Tiếng Việt">VI</button>
+        <button class="lang-btn" data-lang="en" aria-label="English">EN</button>
+      </div>
+
+      <!-- Theme toggle -->
+      <div class="theme-toggle" role="group" aria-label="Theme">
+        <button class="icon-btn" data-theme-btn="light" aria-label="Light theme" title="Light">
+          <span class="material-symbols-rounded">light_mode</span>
+        </button>
+        <button class="icon-btn" data-theme-btn="system" aria-label="System theme" title="System">
+          <span class="material-symbols-rounded">contrast</span>
+        </button>
+        <button class="icon-btn" data-theme-btn="dark" aria-label="Dark theme" title="Dark">
+          <span class="material-symbols-rounded">dark_mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Main Content ──────────────────────────────────────────────── -->
+  <main class="main-content" id="main">
+
+    <!-- ── SCHEDULE PAGE ─────────────────────────────────────────── -->
+    <section class="page" id="page-schedule" aria-label="Schedule">
+      <!-- Hero -->
+      <div id="hero-section"></div>
+
+      <div class="section">
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="material-symbols-rounded">calendar_month</span>
+            <span data-i18n="nav.schedule">Lịch Thi Đấu</span>
+          </h2>
+        </div>
+
+        <!-- Filters -->
+        <div class="filter-row">
+          <div class="filter-chips" id="round-filter" role="group" aria-label="Filter by round"></div>
+          <select class="filter-select" id="group-filter" aria-label="Filter by group"></select>
+        </div>
+
+        <!-- Match List -->
+        <div id="schedule-list" role="list"></div>
+      </div>
+    </section>
+
+    <!-- ── GROUPS PAGE ────────────────────────────────────────────── -->
+    <section class="page" id="page-groups" aria-label="Groups">
+      <div class="section">
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="material-symbols-rounded">table_chart</span>
+            <span data-i18n="nav.groups">Bảng Đấu</span>
+          </h2>
+        </div>
+
+        <div class="group-tabs-wrap">
+          <div id="group-tabs" role="tablist" aria-label="Groups"></div>
+        </div>
+
+        <div id="group-content" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <!-- ── TEAMS PAGE ─────────────────────────────────────────────── -->
+    <section class="page" id="page-teams" aria-label="Teams">
+      <div class="section">
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="material-symbols-rounded">groups</span>
+            <span data-i18n="nav.teams">Đội Tuyển</span>
+          </h2>
+        </div>
+        <div class="teams-grid" id="teams-grid"></div>
+      </div>
+    </section>
+
+    <!-- ── VENUES PAGE ────────────────────────────────────────────── -->
+    <section class="page" id="page-venues" aria-label="Venues">
+      <div class="section">
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="material-symbols-rounded">stadium</span>
+            <span data-i18n="venues.title">Sân Vận Động</span>
+          </h2>
+        </div>
+        <div class="venues-grid" id="venues-grid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── Footer ───────────────────────────────────────────────────── -->
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="material-symbols-rounded" style="font-variation-settings:'FILL' 1,'wght' 500,'GRAD' 0,'opsz' 24;color:var(--md-primary)">sports_soccer</span>
+        <span data-i18n="appName">World Cup 2026</span>
+      </div>
+      <div class="footer-meta">
+        <span data-i18n="footer.author">Tác giả</span>: <strong>trongsigmaprovip</strong>
+        &nbsp;·&nbsp;
+        <span data-i18n="footer.ai">AI hỗ trợ</span>: <strong>Claude (Anthropic)</strong>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── Bottom Navigation (Mobile) ───────────────────────────────── -->
+  <nav class="bottom-nav" aria-label="Bottom navigation">
+    <div class="bottom-nav__inner">
+      <button class="bottom-nav__item" data-nav="schedule" aria-label="Schedule">
+        <span class="nav-indicator" aria-hidden="true"></span>
+        <span class="material-symbols-rounded">calendar_month</span>
+        <span data-i18n="nav.schedule">Lịch</span>
+      </button>
+      <button class="bottom-nav__item" data-nav="groups" aria-label="Groups">
+        <span class="nav-indicator" aria-hidden="true"></span>
+        <span class="material-symbols-rounded">table_chart</span>
+        <span data-i18n="nav.groups">Bảng</span>
+      </button>
+      <button class="bottom-nav__item" data-nav="teams" aria-label="Teams">
+        <span class="nav-indicator" aria-hidden="true"></span>
+        <span class="material-symbols-rounded">groups</span>
+        <span data-i18n="nav.teams">Đội</span>
+      </button>
+      <button class="bottom-nav__item" data-nav="venues" aria-label="Venues">
+        <span class="nav-indicator" aria-hidden="true"></span>
+        <span class="material-symbols-rounded">stadium</span>
+        <span data-i18n="nav.venues">Sân</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- PWA Install Banner -->
+  <div class="install-banner" id="install-banner" aria-live="polite">
+    <span class="material-symbols-rounded" style="color:var(--md-primary);font-variation-settings:'FILL' 1,'wght' 500,'GRAD' 0,'opsz' 24;font-size:32px;">install_mobile</span>
+    <div class="install-banner__text">
+      <strong data-i18n="appName">World Cup 2026</strong>
+      <span>Cài đặt ứng dụng để trải nghiệm tốt hơn</span>
+    </div>
+    <button class="btn-primary" id="install-btn">Cài đặt</button>
+    <button class="btn-text" id="install-dismiss">
+      <span class="material-symbols-rounded">close</span>
+    </button>
+  </div>
+
+</div><!-- .app-shell -->
+
+<script src="data/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+<script>
+// PWA Service Worker
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').catch(() => {});
+}
+
+// PWA Install
+let deferredPrompt;
+const installBanner = document.getElementById('install-banner');
+const installBtn = document.getElementById('install-btn');
+const dismissBtn = document.getElementById('install-dismiss');
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  if (!localStorage.getItem('wc2026-install-dismissed')) {
+    installBanner.style.display = 'flex';
+  }
+});
+
+installBtn?.addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  if (outcome === 'accepted') installBanner.style.display = 'none';
+  deferredPrompt = null;
+});
+
+dismissBtn?.addEventListener('click', () => {
+  installBanner.style.display = 'none';
+  localStorage.setItem('wc2026-install-dismissed', '1');
+});
+</script>
+</body>
+</html>
